@@ -153,6 +153,7 @@ body::after {
 
 .companion-dock {
   --companion-color: #FFB454;
+  --companion-scale: 1;
   position: fixed;
   z-index: 40;
   right: 1rem;
@@ -169,6 +170,7 @@ body::after {
   align-items: center;
   justify-content: space-between;
   pointer-events: auto;
+  touch-action: none;
 }
 
 .companion-drag-handle {
@@ -234,6 +236,7 @@ body::after {
   text-transform: uppercase;
   letter-spacing: 0.12em;
   pointer-events: auto;
+  touch-action: none;
 }
 
 .companion-progress-track {
@@ -253,6 +256,7 @@ body::after {
 }
 
 .companion-dock--compact {
+  --companion-scale: 0.78;
   width: 142px;
 }
 
@@ -262,7 +266,7 @@ body::after {
 
 .companion-dock--compact .companion-model {
   bottom: -7px;
-  transform: translateX(-50%) scale(0.78);
+  transform: translateX(-50%) scale(var(--companion-scale));
   transform-origin: bottom center;
   animation: companion-hover-compact 3.4s ease-in-out infinite;
 }
@@ -320,6 +324,7 @@ body::after {
   isolation: isolate;
   margin: 0.35rem 0;
   pointer-events: auto;
+  touch-action: none;
 }
 
 .companion-caption {
@@ -600,20 +605,20 @@ body::after {
 @keyframes companion-hover {
   0%,
   100% {
-    transform: translateX(-50%) translateY(0) rotateY(-8deg);
+    transform: translateX(-50%) translateY(0) scale(var(--companion-scale)) rotateY(-8deg);
   }
   50% {
-    transform: translateX(-50%) translateY(-7px) rotateY(8deg);
+    transform: translateX(-50%) translateY(-7px) scale(var(--companion-scale)) rotateY(8deg);
   }
 }
 
 @keyframes companion-hover-compact {
   0%,
   100% {
-    transform: translateX(-50%) translateY(0) scale(0.78) rotateY(-8deg);
+    transform: translateX(-50%) translateY(0) scale(var(--companion-scale)) rotateY(-8deg);
   }
   50% {
-    transform: translateX(-50%) translateY(-5px) scale(0.78) rotateY(8deg);
+    transform: translateX(-50%) translateY(-5px) scale(var(--companion-scale)) rotateY(8deg);
   }
 }
 
@@ -710,26 +715,80 @@ body::after {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .companion-dock {
-    right: 0.5rem;
-    bottom: 0.5rem;
-    width: 184px;
+    --companion-scale: 0.9;
+    width: 200px;
   }
 
   .companion-arena {
-    height: 174px;
+    height: 184px;
   }
 
-  .companion-model {
-    bottom: 0;
+  .companion-orbit {
+    top: 84px;
+    width: 140px;
+    height: 58px;
+  }
+
+  .companion-orbit--outer {
+    top: 80px;
+    width: 168px;
+    height: 72px;
+  }
+
+  .companion-floor {
+    width: 118px;
   }
 
   .companion-dock--compact {
+    --companion-scale: 0.72;
     width: 132px;
   }
 
   .companion-dock--compact .companion-arena {
     height: 130px;
+  }
+}
+
+@media (max-width: 480px) {
+  .companion-dock {
+    --companion-scale: 0.78;
+    width: min(184px, calc(100vw - 16px));
+  }
+
+  .companion-arena {
+    height: 164px;
+  }
+
+  .companion-orbit {
+    top: 76px;
+    width: 126px;
+    height: 54px;
+  }
+
+  .companion-orbit--outer {
+    top: 72px;
+    width: 150px;
+    height: 66px;
+  }
+
+  .companion-floor {
+    width: 104px;
+  }
+
+  .companion-dock--compact {
+    --companion-scale: 0.66;
+    width: min(132px, calc(100vw - 16px));
+  }
+}
+
+@media (max-height: 560px) {
+  .companion-dock:not(.companion-dock--compact) {
+    --companion-scale: 0.72;
+  }
+
+  .companion-dock:not(.companion-dock--compact) .companion-arena {
+    height: 150px;
   }
 }

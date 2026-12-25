@@ -68,7 +68,7 @@ export default function Companion() {
   }, [expanded]);
 
   function startDrag(event: PointerEvent<HTMLElement>) {
-    if (event.button !== 0 || !dockRef.current) return;
+    if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0) || !dockRef.current) return;
     if (event.target instanceof Element && event.target.closest('button, a, input')) return;
     const rect = dockRef.current.getBoundingClientRect();
     dragRef.current = {
